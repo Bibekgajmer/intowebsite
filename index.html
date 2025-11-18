@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bibek Gajmer | Personal Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome for icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <style>
+    :root {
+      --bg-main: #050507;
+      --bg-alt: #0b0b10;
+      --card-bg: #12121a;
+      --accent: #ff7a1a;
+      --accent-soft: rgba(255, 122, 26, 0.15);
+      --text-main: #f8f8ff;
+      --text-muted: #b5b5c5;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --radius-large: 1.5rem;
+      --radius-card: 1.2rem;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.65);
+      --transition-fast: 0.25s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111119 0, #050507 52%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Layout */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.2rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 5, 7, 0.95),
+        rgba(5, 5, 7, 0.75),
+        transparent
+      );
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .nav-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 0.9rem;
+      background: radial-gradient(circle at 20% 0, #ffc993 0, #ff7a1a 40%, #2b1c10 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6);
+    }
+
+    .nav-name {
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--text-muted);
+      padding-bottom: 0.15rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #ff7a1a, #ffd19c);
+      border-radius: 999px;
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-contact-btn {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: radial-gradient(circle at 0 0, var(--accent-soft), transparent);
+      font-size: 0.85rem;
+      color: #fff3e6;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast);
+    }
+
+    .nav-contact-btn i {
+      font-size: 0.8rem;
+    }
+
+    .nav-contact-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+      background: radial-gradient(circle at 0 0, rgba(255, 122, 26, 0.4), transparent);
+    }
+
+    /* Hero */
+    main {
+      padding-bottom: 4rem;
+    }
+
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(260px, 2.6fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 850px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: radial-gradient(circle at 20% 0, var(--accent-soft), transparent);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+
+    .pill i {
+      color: var(--accent);
+      font-size: 0.78rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title span {
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 1.3rem;
+    }
+
+    /* 3D tagline */
+    .three-d-wrapper {
+      margin: 1.3rem 0 1.8rem;
+      perspective: 900px;
+    }
+
+    .three-d-text {
+      font-size: clamp(1.4rem, 2.2vw, 1.7rem);
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0.03em;
+      background: linear-gradient(120deg, #fff4e6, #ffb474, #ff7a1a);
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-block;
+      transform: rotateX(14deg) rotateY(-18deg) translateZ(10px);
+      text-shadow:
+        0 2px 0 #3d230f,
+        0 4px 0 #28170a,
+        0 8px 16px rgba(0, 0, 0, 0.8);
+      animation: float3d 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes float3d {
+      0% {
+        transform: rotateX(15deg) rotateY(-16deg) translateZ(8px) translateY(0);
+      }
+      50% {
+        transform: rotateX(12deg) rotateY(-22deg) translateZ(20px) translateY(-4px);
+      }
+      100% {
+        transform: rotateX(17deg) rotateY(-18deg) translateZ(12px) translateY(-2px);
+      }
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      border: none;
+      outline: none;
+      padding: 0.55rem 1.4rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff7a1a, #ffb76a);
+      color: #1a0f07;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        filter var(--transition-fast);
+    }
+
+    .btn-primary i {
+      font-size: 0.85rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) translateZ(0);
+      filter: brightness(1.03);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.95);
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 0.45rem 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(9, 9, 12, 0.9);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: background var(--transition-fast), border-color var(--transition-fast),
+        color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-ghost i {
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(18, 18, 26, 1);
+      border-color: rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hero-tags span {
+      padding: 0.16rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(16, 16, 23, 0.9);
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      padding: 1.4rem;
+      border-radius: var(--radius-large);
+      background: radial-gradient(circle at top, #1c1410 0, #050507 50%);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .orbital-ring {
+      position: absolute;
+      inset: -40%;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.03);
+      transform: rotate(-15deg);
+    }
+
+    .hero-badge {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.5rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(7, 7, 12, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      z-index: 2;
+    }
+
+    .hero-badge span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #ffb76a 0, #ff7a1a 50%, #ff7a1a00 70%);
+      box-shadow: 0 0 12px rgba(255, 122, 26, 0.7);
+    }
+
+    .avatar-orbit {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .avatar-core {
+      position: relative;
+      width: clamp(170px, 65%, 220px);
+      aspect-ratio: 1 / 1;
+      border-radius: 34%;
+      padding: 0.18rem;
+      background: linear-gradient(135deg, #ffb474, #ff7a1a, #ffb474);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 30%;
+      background: radial-gradient(circle at 20% 0, #26263a 0, #050509 55%, #050505 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .avatar-inner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at 30% 0,
+        rgba(255, 188, 108, 0.2),
+        transparent 60%
+      );
+      opacity: 0.7;
+    }
+
+    .avatar-figure {
+      position: relative;
+      z-index: 1;
+      width: 78%;
+      height: 78%;
+      border-radius: 40%;
+      background: radial-gradient(circle at 20% 0, #f7f7ff 0, #c2d0ff 36%, #707bff 75%);
+      mask-image: radial-gradient(circle at 30% 20%, black 20%, transparent 82%);
+      transform: translateY(8px);
+    }
+
+    .avatar-visor {
+      position: absolute;
+      top: 28%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 62%;
+      height: 26%;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #1a1b2f, #040407);
+      border: 3px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+
+    .avatar-visor::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0.12),
+        transparent 40%,
+        rgba(255, 255, 255, 0.05)
+      );
+      transform: translateX(-20%);
+    }
+
+    .avatar-body {
+      position: absolute;
+      bottom: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 74%;
+      height: 32%;
+      border-radius: 40%;
+      background: linear-gradient(180deg, #f4f6ff, #b0b9ff);
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .avatar-body::before {
+      content: "";
+      position: absolute;
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42%;
+      height: 35%;
+      border-radius: 0.8rem;
+      background: linear-gradient(135deg, #ffb474, #ff7a1a);
+    }
+
+    .interest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      z-index: 2;
+      position: relative;
+    }
+
+    .interest-card {
+      padding: 0.6rem 0.7rem;
+      border-radius: 0.9rem;
+      background: rgba(7, 7, 12, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.85);
+    }
+
+    .interest-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 20% 0, #ffb474 0, #ff7a1a 50%, #3d2412 80%);
+      color: #140a02;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+
+    .interest-title {
+      font-size: 0.85rem;
+      color: #f7f7ff;
+      font-weight: 500;
+    }
+
+    /* Sections */
+    section {
+      padding: 2.5rem 0 1.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* About */
+    .about-card {
+      border-radius: var(--radius-card);
+      padding: 1.4rem;
+      background: radial-gradient(circle at top left, #161622, #090912);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(220px, 1.4fr);
+      gap: 1.4rem;
+    }
+
+    @media (max-width: 800px) {
+      .about-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about-text p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .about-text p strong {
+      color: #ffffff;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.3rem;
+      font-size: 0.8rem;
+    }
+
+    .about-tags span {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(7, 7, 12, 0.9);
+      color: var(--text-muted);
+    }
+
+    .about-pill {
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .about-grid-mini {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .about-mini-card {
+      padding: 0.6rem 0.7rem;
+      border-radius: 0.9rem;
+      background: rgba(7, 7, 12, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .about-mini-label {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .about-mini-value {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .project-card {
+      border-radius: var(--radius-card);
+      background: radial-gradient(circle at top, #181826, #090912);
+      border: 1px solid var(--border-subtle);
+      padding: 1.1rem 1rem 0.9rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        border-color var(--transition-fast);
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background: radial-gradient(circle at top, rgba(255, 122, 26, 0.12), transparent 55%);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.95);
+      border-color: rgba(255, 122, 26, 0.5);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .project-pill {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(5, 5, 7, 0.9);
+      color: #ffd5a9;
+      white-space: nowrap;
+    }
+
+    .project-body {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+    }
+
+    .project-tags span {
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(7, 7, 12, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+
+    /* Resume */
+    .resume-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.8fr);
+      gap: 1.1rem;
+    }
+
+    @media (max-width: 800px) {
+      .resume-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .resume-card {
+      border-radius: var(--radius-card);
+      padding: 1.1rem 1rem;
+      background: radial-gradient(circle at top, #161624, #090910);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      font-size: 0.9rem;
+    }
+
+    .resume-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .resume-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .resume-tagline {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.82rem;
+    }
+
+    .skill-pill {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(7, 7, 12, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: #ffffff;
+    }
+
+    .skill-pill i {
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+
+    .skill-bar-group {
+      margin-top: 0.7rem;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .skill-bar-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.18rem;
+      color: var(--text-muted);
+    }
+
+    .skill-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff7a1a, #ffb76a);
+      width: var(--level, 70%);
+    }
+
+    /* Contact */
+    .contact-card {
+      border-radius: var(--radius-card);
+      padding: 1.3rem 1.1rem;
+      background: radial-gradient(circle at top, #181828, #080810);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.5fr);
+      gap: 1.3rem;
+    }
+
+    @media (max-width: 850px) {
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .contact-text strong {
+      color: #ffffff;
+    }
+
+    .contact-highlights {
+      margin-top: 0.8rem;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .contact-highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .contact-highlight-item i {
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    form {
+      width: 100%;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      font-size: 0.85rem;
+    }
+
+    .form-field label {
+      color: var(--text-muted);
+    }
+
+    .form-field span {
+      color: #ffb76a;
+      font-size: 0.78rem;
+      margin-left: 0.25rem;
+    }
+
+    input,
+    textarea {
+      border-radius: 0.7rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(7, 7, 12, 0.9);
+      padding: 0.55rem 0.7rem;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+        background var(--transition-fast);
+      resize: vertical;
+      min-height: 40px;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(181, 181, 197, 0.6);
+    }
+
+    textarea {
+      min-height: 90px;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(255, 122, 26, 0.7);
+      box-shadow: 0 0 0 1px rgba(255, 122, 26, 0.35);
+      background: rgba(5, 5, 10, 0.98);
+    }
+
+    .form-submit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .form-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .btn-submit {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 0.5rem 1.3rem;
+      background: linear-gradient(135deg, #ff7a1a, #ffb76a);
+      color: #1a0f07;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        filter var(--transition-fast);
+    }
+
+    .btn-submit i {
+      font-size: 0.8rem;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 1);
+    }
+
+    footer {
+      padding: 1.4rem 0 2rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 1.8rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-socials a {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(7, 7, 12, 0.9);
+      transition: border-color var(--transition-fast), transform var(--transition-fast),
+        box-shadow var(--transition-fast), color var(--transition-fast);
+      color: var(--text-muted);
+    }
+
+    .footer-socials a:hover {
+      border-color: rgba(255, 122, 26, 0.8);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Mobile nav */
+    .nav-toggle {
+      display: none;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        right: 1.2rem;
+        top: 3.2rem;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.8rem;
+        border-radius: 0.9rem;
+        background: rgba(5, 5, 9, 0.98);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .nav-links a {
+        padding: 0.3rem 0;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-contact-btn {
+        width: 100%;
+        justify-content: center;
+        margin-top: 0.2rem;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="nav-left">
+          <div class="nav-logo">B</div>
+          <div class="nav-name">Bibek Gajmer</div>
+        </div>
+
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#resume">Resume</a>
+          <a href="#contact">Contact</a>
+          <button class="nav-contact-btn" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">
+            <i class="fas fa-paper-plane"></i>
+            Let’s talk
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / HOME -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="pill">
+              <i class="fas fa-microchip"></i>
+              CS Student • Hardware • AI
+            </div>
+
+            <h1 class="hero-title">
+              <span>Hi, I’m Bibek,</span>
+              <span>exploring satellites, AI & circuits.</span>
+            </h1>
+
+            <p class="hero-sub">
+              I’m a computer science student passionate about CubeSats, machine learning,
+              Raspberry Pi projects, and helping animals through technology.
+            </p>
+
+            <div class="three-d-wrapper">
+              <div class="three-d-text">
+                Building technology that connects earth to space.
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})">
+                <i class="fas fa-rocket"></i>
+                View my projects
+              </button>
+              <button class="btn-ghost" onclick="document.getElementById('resume').scrollIntoView({behavior: 'smooth'})">
+                <i class="fas fa-code"></i>
+                Skills & education
+              </button>
+            </div>
+
+            <div class="hero-tags">
+              <span>CubeSat prototyping</span>
+              <span>Machine learning basics</span>
+              <span>Raspberry Pi & Arduino</span>
+              <span>Animal rescue ideas</span>
+            </div>
+          </div>
+
+          <!-- Hero visual card -->
+          <div class="hero-visual">
+            <div class="orbital-ring"></div>
+
+            <div class="hero-badge">
+              <span class="dot"></span>
+              Undergrad • Building future missions
+            </div>
+
+            <div class="avatar-orbit">
+              <div class="avatar-core">
+                <div class="avatar-inner">
+                  <div class="avatar-figure"></div>
+                  <div class="avatar-visor"></div>
+                  <div class="avatar-body"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="interest-grid">
+              <div class="interest-card">
+                <div class="interest-icon">
+                  <i class="fas fa-satellite"></i>
+                </div>
+                <div>
+                  <div class="interest-title">Satellite & CubeSat</div>
+                  <div>Designing a 5-inch CubeSat concept.</div>
+                </div>
+              </div>
+
+              <div class="interest-card">
+                <div class="interest-icon">
+                  <i class="fas fa-brain"></i>
+                </div>
+                <div>
+                  <div class="interest-title">Machine Learning</div>
+                  <div>Exploring AI to read data & images.</div>
+                </div>
+              </div>
+
+              <div class="interest-card">
+                <div class="interest-icon">
+                  <i class="fas fa-microchip"></i>
+                </div>
+                <div>
+                  <div class="interest-title">Raspberry Pi & Circuits</div>
+                  <div>IoT experiments with sensors & hardware.</div>
+                </div>
+              </div>
+
+              <div class="interest-card">
+                <div class="interest-icon">
+                  <i class="fas fa-paw"></i>
+                </div>
+                <div>
+                  <div class="interest-title">Animals & Rescue</div>
+                  <div>Building tools to help dogs find homes.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Hero visual end -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">About</div>
+            <h2 class="section-title">Who I am & what I care about</h2>
+          </div>
+          <div class="section-sub">
+            Satellites, circuits, and animals – all connected by curiosity and empathy.
+          </div>
+        </div>
+
+        <div class="about-card">
+          <div class="about-text">
+            <p>
+              I’m <strong>Bibek Gajmer</strong>, a computer science student interested in
+              combining <strong>space technology</strong>, <strong>artificial intelligence</strong>,
+              and <strong>embedded systems</strong>. My projects move from CubeSat models and
+              sensor hardware to animal rescue platforms and vision-based tools.
+            </p>
+            <p>
+              I enjoy working at the intersection of <strong>Python, electronics, and real-world
+              problems</strong> — especially anything that helps animals, improves safety, or
+              pushes my understanding of how machines see the world.
+            </p>
+            <div class="about-tags">
+              <span>Student engineer</span>
+              <span>CubeSat concepts</span>
+              <span>Hardware & IoT</span>
+              <span>Animal rescue ideas</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="about-pill">Snapshot</div>
+            <div class="about-grid-mini">
+              <div class="about-mini-card">
+                <div class="about-mini-label">Focus</div>
+                <div class="about-mini-value">AI, satellites, IoT</div>
+              </div>
+              <div class="about-mini-card">
+                <div class="about-mini-label">Tools</div>
+                <div class="about-mini-value">Python, Java, JS</div>
+              </div>
+              <div class="about-mini-card">
+                <div class="about-mini-label">Boards</div>
+                <div class="about-mini-value">Raspberry Pi, Arduino</div>
+              </div>
+              <div class="about-mini-card">
+                <div class="about-mini-label">Motivation</div>
+                <div class="about-mini-value">Help animals & explore space</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Projects</div>
+            <h2 class="section-title">Under-process builds & ideas</h2>
+          </div>
+          <div class="section-sub">
+            These are the projects I’m actively shaping as I grow my skills.
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- CubeSat -->
+          <article class="project-card">
+            <div class="project-header">
+              <h3 class="project-title">5-inch CubeSat Concept</h3>
+              <span class="project-pill">Under Process</span>
+            </div>
+            <p class="project-body">
+              A small CubeSat model exploring how sensors, communication, and power
+              systems might fit into a compact satellite. Starting with structure,
+              basic boards, and data flow planning.
+            </p>
+            <div class="project-tags">
+              <span>Space</span>
+              <span>Embedded</span>
+              <span>Simulation</span>
+            </div>
+          </article>
+
+          <!-- Dog Rescue Website -->
+          <article class="project-card">
+            <div class="project-header">
+              <h3 class="project-title">Dog Rescue & Adoption Website</h3>
+              <span class="project-pill">Under Process</span>
+            </div>
+            <p class="project-body">
+              A platform to connect rescued dogs with people who want to adopt them.
+              Includes profiles, photos, basic medical info, and a simple adoption form.
+            </p>
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>Animal rescue</span>
+            </div>
+          </article>
+
+          <!-- Arduino Fire Sensor -->
+          <article class="project-card">
+            <div class="project-header">
+              <h3 class="project-title">Arduino Fire Sensor System</h3>
+              <span class="project-pill">Under Process</span>
+            </div>
+            <p class="project-body">
+              Using Arduino and fire/smoke sensors to build a simple early-warning
+              system. The goal is to detect danger quickly and trigger buzzers or
+              alerts in real time.
+            </p>
+            <div class="project-tags">
+              <span>Arduino</span>
+              <span>Sensors</span>
+              <span>Safety</span>
+            </div>
+          </article>
+
+          <!-- Python OpenCV X-ray -->
+          <article class="project-card">
+            <div class="project-header">
+              <h3 class="project-title">Python OpenCV X-ray System</h3>
+              <span class="project-pill">Under Process</span>
+            </div>
+            <p class="project-body">
+              An experimental idea using Python and OpenCV to analyze X-ray images,
+              exploring how image processing can help highlight patterns or
+              abnormalities for learning purposes.
+            </p>
+            <div class="project-tags">
+              <span>Python</span>
+              <span>OpenCV</span>
+              <span>Image processing</span>
+              <span>AI basics</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Resume</div>
+            <h2 class="section-title">Education & core skills</h2>
+          </div>
+          <div class="section-sub">
+            A quick look at what I’m studying and the languages I work with.
+          </div>
+        </div>
+
+        <div class="resume-grid">
+          <!-- Education -->
+          <div class="resume-card">
+            <h3>Associate Degree in Computer Science (AI)</h3>
+            <div class="resume-meta">
+              Houston Community College (HCC) • In progress
+            </div>
+            <p class="resume-tagline">
+              Focus on algorithms, programming, and the foundations of artificial
+              intelligence — building a base for future work in space tech and
+              intelligent systems.
+            </p>
+            <ul style="padding-left: 1.1rem; font-size: 0.86rem; color: var(--text-muted);">
+              <li>Core CS fundamentals and problem solving</li>
+              <li>Interest in AI applications for images & sensors</li>
+              <li>Hands-on practice with code and hardware projects</li>
+            </ul>
+          </div>
+
+          <!-- Skills -->
+          <div class="resume-card">
+            <h3>Programming Skills</h3>
+            <p class="resume-tagline">
+              I’m comfortable working across web and general-purpose programming, and I
+              keep practicing by building real projects.
+            </p>
+
+            <div class="skills-list">
+              <span class="skill-pill">
+                <i class="fa-brands fa-python"></i> Python
+              </span>
+              <span class="skill-pill">
+                <i class="fa-brands fa-html5"></i> HTML
+              </span>
+              <span class="skill-pill">
+                <i class="fa-brands fa-css3-alt"></i> CSS
+              </span>
+              <span class="skill-pill">
+                <i class="fa-brands fa-java"></i> Java
+              </span>
+              <span class="skill-pill">
+                <i class="fa-brands fa-js"></i> JavaScript
+              </span>
+            </div>
+
+            <div class="skill-bar-group">
+              <div>
+                <div class="skill-bar-label">
+                  <span>Python</span><span>Intermediate</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill" style="--level: 78%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="skill-bar-label">
+                  <span>HTML & CSS</span><span>Intermediate</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill" style="--level: 72%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="skill-bar-label">
+                  <span>Java</span><span>Growing</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill" style="--level: 65%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="skill-bar-label">
+                  <span>JavaScript</span><span>Growing</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-fill" style="--level: 60%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Contact</div>
+            <h2 class="section-title">Let’s build something together</h2>
+          </div>
+          <div class="section-sub">
+            Whether it’s a small project or a big idea, I’m always open to learning and collaborating.
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-text">
+            <p>
+              <strong>Tell me about your idea.</strong> I’m especially excited about projects
+              involving satellites, AI, embedded systems, or anything that helps animals and
+              communities.
+            </p>
+
+            <div class="contact-highlights">
+              <div class="contact-highlight-item">
+                <i class="fas fa-bolt"></i>
+                Quick responses, simple communication.
+              </div>
+              <div class="contact-highlight-item">
+                <i class="fas fa-heart"></i>
+                Open to volunteer, learning, and collaboration.
+              </div>
+              <div class="contact-highlight-item">
+                <i class="fas fa-screwdriver-wrench"></i>
+                Happy to experiment and prototype new ideas.
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <!-- Replace the action with your real Formspree endpoint -->
+            <form
+              action="https://formspree.io/f/your-form-id-here"
+              method="POST"
+            >
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="name">Client name<span>*</span></label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    placeholder="Your full name"
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="email">Client email<span>*</span></label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="_replyto"
+                    required
+                    placeholder="you@example.com"
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="note">Note / Message<span>*</span></label>
+                  <textarea
+                    id="note"
+                    name="message"
+                    required
+                    placeholder="Tell me briefly what you’re looking for..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="form-submit-row">
+                <p class="form-note">
+                  The form uses Formspree. I’ll update the link and reply as soon as I can.
+                </p>
+                <button type="submit" class="btn-submit">
+                  <i class="fas fa-paper-plane"></i>
+                  Send message
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>© <span id="year"></span> Bibek Gajmer — Building technology that connects earth to space.</div>
+        <div class="footer-socials">
+          <!-- Add your real links later -->
+          <a href="#" title="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="#" title="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="#" title="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    navToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    // Close menu on link click (mobile)
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+
+    // Dynamic year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
